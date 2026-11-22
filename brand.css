@@ -13,3 +13,24 @@ html{scroll-behavior:smooth}body{background:var(--paper);color:var(--text);font-
 @media(max-width:550px){.topbar nav{gap:10px 15px}.home-copy h1{font-size:3.15rem}.hero-image{height:390px;border-radius:160px 160px 24px 24px}.home-intro .intro-grid{padding:36px 0 50px}.home-signoff{margin-top:27px}.feature-grid{gap:12px}}
 @media(prefers-color-scheme:dark){.site-main .section-head h2{color:#ffe0ba}.site-main .section-head p:not(.kicker){color:#e2cfc1}.site-main .section-head .kicker{color:#f3b17d}.feature h3{color:#5b2025}.feature p{color:#715e55}}
 @media(max-width:550px){.topbar nav .nav-download{display:none}.home-copy h1{font-size:2.8rem;margin:20px 0}.home-intro .intro-grid{padding-top:30px}.home-copy .lead2{font-size:1rem}.home-signoff{margin-top:22px}}
+
+/* Progressive enhancement: keep the existing border-radius values as the
+   rounded fallback. Target rounded surfaces explicitly so circular symbols,
+   indicators and decorative rings retain their original shape. */
+@supports (corner-shape: squircle) {
+  .button,
+  button,
+  input:not([type="checkbox"]),
+  .grid article,
+  .calendar,
+  .topbar .nav-download,
+  .hero-art,
+  .quote-panel,
+  .home-copy .kicker,
+  .hero-image,
+  .image-label,
+  .feature,
+  .site-main .call-to-action {
+    corner-shape: squircle;
+  }
+}
